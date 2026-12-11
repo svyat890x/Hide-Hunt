@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" class="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hide Hunt</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+<div id="perm" class="scr on" style="justify-content:center">
+  <h1>Hide <span>Hunt</span></h1>
+  <div class="card"><b data-i="permT"></b><p data-i="permP" style="margin:8px 0 0;color:var(--mut)"></p></div>
+  <button id="pAllow" data-i="allow"></button>
+  <button class="sec" id="pSkip" data-i="skip"></button>
+</div>
+
+<div id="home" class="scr">
+  <button id="gear" aria-label="Language"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <img id="egg" src="img/cat.png" alt="" draggable="false">
+  <div id="eggBar"><button class="sec" data-t="bomb">▶ Bombaclat Wallahi</button><button class="sec" data-t="pigeon">▶ One Little Pigeon</button></div>
+  <img id="ua" src="img/tryzub.svg" alt="" draggable="false">
+  <div id="lang"><button class="sec" data-l="uk">Українська</button><button class="sec" data-l="en">English</button><button class="sec" id="thBtn"></button></div>
+  <h1 id="ttl" style="user-select:none;-webkit-user-select:none">Hide <span>Hunt</span></h1>
+  <button id="bJoin" data-i="join"></button>
+  <button id="bHost" class="sec" data-i="host"></button>
+  <div class="note" id="mode"></div>
+</div>
+
+<div id="entry" class="scr">
+  <h2 id="etitle"></h2>
+  <input type="text" id="name" data-p="name" maxlength="14" autocomplete="off">
+  <input type="text" id="code" maxlength="6" autocomplete="off">
+  <div class="err" id="err"></div>
+  <button id="go" data-i="next"></button>
+  <button class="sec" id="back" data-i="back"></button>
+</div>
+
+<div id="lobby" class="scr">
+  <div class="top"><h2 style="margin:0" data-i="lobby"></h2><div class="pill" id="lcode"></div></div>
+  <div class="card">
+    <b data-i="zone"></b>
+    <div class="zone"><div id="zc"></div><canvas id="zp" width="520" height="260" style="display:none;width:260px;height:130px"></canvas></div><div class="note" id="zl"></div>
+    <div class="chips" id="chips"></div>
+    
+  </div>
+  <div class="card"><b data-i="dur"></b><div class="chips" style="align-items:center;margin-top:10px"><button class="chip" id="dM">−</button><b id="dv" style="flex:2;text-align:center;font-size:22px"></b><button class="chip" id="dP">+</button></div></div>
+  <div class="card"><b data-i="srT"></b><div class="chips" style="align-items:center;margin-top:10px"><button class="chip" id="sM">−</button><b id="sv" style="flex:2;text-align:center;font-size:22px"></b><button class="chip" id="sP">+</button></div></div>
+  <div class="note" data-i="drag"></div>
+  <div class="teams">
+    <div class="team h" data-t="h"><h3 data-i="hiders"></h3><div id="th"></div></div>
+    <div class="team s" data-t="s"><h3 data-i="seekers"></h3><div id="ts"></div></div>
+  </div>
+  <button id="start" data-i="start"></button>
+  <button class="sec" id="leave" data-i="leave"></button>
+</div>
+<div id="draw" class="scr">
+  <h2 data-i="drawT"></h2><div class="note" data-i="drawH"></div>
+  <div id="dmap" class="map"></div>
+  <div class="chips" style="margin-bottom:12px"><button class="chip" id="bU" data-i="undo"></button><button class="chip" id="bC" data-i="clear"></button><button class="chip" id="bZm">−</button><button class="chip" id="bZp">+</button></div>
+  <div class="note" id="gst"></div>
+  
+  <button id="dDone" data-i="done"></button>
+  <button class="sec" id="dCancel" data-i="cancel"></button>
+</div>
+<div id="game" class="scr">
+  <div class="top"><h2 style="margin:0" id="gteam"></h2><button id="bCatch" data-i="catchBtn" style="display:none;width:auto;margin:0 8px;padding:10px 16px;font-size:16px"></button><div class="pill" id="gcode"></div></div>
+  <div id="gmap" class="map"></div>
+  <div class="note" id="gmsg" style="font-weight:600"></div>
+  <div class="note" id="cmp"></div>
+  <button id="bShow" style="display:none"></button>
+  <button id="bFreeze" class="sec" style="display:none"></button>
+  <button class="sec" id="gEnd" data-i="endGame" style="display:none"></button>
+</div>
+<audio id="bgm" src="audio/bandera.mp3" loop preload="auto"></audio>
+<audio id="eggSnd" src="audio/bombaclat-wallahi.mp3" preload="auto"></audio>
+<audio id="pigeonSnd" src="audio/pigeon.mp3" preload="auto"></audio>
+<audio id="lentaSnd" src="audio/lenta.mp3" preload="auto"></audio>
+<button id="snd" aria-label="Sound"></button>
+<div id="frz"><span id="frzT"></span><b id="frzN"></b></div>
+<div id="seen"></div>
+<div id="kickM" class="mod"><div class="card" style="width:100%;max-width:380px"><h2 id="kickT" style="font-size:20px"></h2><button id="kYes" data-i="kick"></button><button class="sec" id="kNo" data-i="cancel"></button></div></div>
+<div id="endM" class="mod"><div class="card" style="width:100%;max-width:380px"><h2 data-i="endQ" style="font-size:20px"></h2><button id="eYes" data-i="yes"></button><button class="sec" id="eNo" data-i="no"></button></div></div>
+<div id="resM" class="mod"><div class="card" style="width:100%;max-width:380px;text-align:center"><h2 id="resT" style="font-size:30px"></h2><p id="resS" style="color:var(--mut)"></p><button id="resOk" data-i="ok"></button></div></div>
+<div id="pickM" class="mod"><div class="card" style="width:100%;max-width:380px"><h2 data-i="pickT"></h2><div id="pickL"></div><button class="sec" id="pickX" data-i="cancel"></button></div></div>
+<div id="catchM" class="mod"><div class="card" style="width:100%;max-width:380px"><h2 id="askT" style="font-size:20px"></h2><button id="cYes" data-i="yes"></button><button class="sec" id="cNo" data-i="no"></button></div></div>
+<div id="oob"><b id="oobT"></b><span id="oobS"></span></div>
+<div id="ban"></div>
+<div id="warn"></div>
+<div id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
